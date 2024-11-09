@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p onclick="console.log('i am clicked')">Click event</p>
+    <button onclick="document.body.style.backgroundColor='red' ">Red</button>
+    <button onclick="makePuprle()">Purple</button>
+    <button id="make-green">Make Green</button>
+    <button id="make-blue">Make blue</button>
+    <button id="pink">Make pink</button>
+
+    <script src="main.js"></script>
+    <script>
+      // second way
+      function makePuprle() {
+        document.body.style.backgroundColor = "purple";
+      }
+      //   third way
+      const makeGreenBtn = document.getElementById("make-green");
+
+      makeGreenBtn.onclick = makeGreen;
+
+      function makeGreen() {
+        document.body.style.backgroundColor = "green";
+      }
+
+      //   anothe third way
+      const makeBlue = document.getElementById("make-blue");
+
+      makeBlue.onclick = function makeBlue() {
+        document.body.style.backgroundColor = "blue";
+      };
+
+      //   fourth way final
+      document.getElementById("pink").addEventListener("click", function () {
+        document.body.style.backgroundColor = "pink";
+      });
+    </script>
+  </body>
+</html>
